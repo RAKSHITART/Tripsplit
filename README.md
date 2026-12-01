@@ -1,0 +1,1 @@
+Plan the trip together. Split the expenses fairly. Friends join by invitation, the admin approves them, shared expenses are split (equal, exact, percentage or weighted) with exact money, personal expenses stay private (even from the admin), and payments are confirmed by people, never assumed.
