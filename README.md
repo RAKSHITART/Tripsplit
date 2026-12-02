@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TripSplit
 Plan the trip together. Split the expenses fairly. Friends join by invitation, the admin approves them, shared expenses are split (equal, exact, percentage or weighted) with exact money, personal expenses stay private (even from the admin), and payments are confirmed by people, never assumed.
 
@@ -22,3 +23,6 @@ Accounting: net = paid - assigned shares + confirmed payments sent - received (s
 
 ## Limits
 No email/push notifications (reminders are in-app). No currency conversion. No negative/refund expenses (add a correcting expense). Rejecting a payment has no reason field. Money assumes 2 decimal places. Account deletion is by request to the site operator. No CAPTCHA and no full Content-Security-Policy. Design uses original SVG line art; no photographs are included (no licensed images were available), add your own under `public/` if you want destination photos.
+=======
+Plan the trip together. Split the expenses fairly. Friends join by invitation, the admin approves them, shared expenses are split (equal, exact, percentage or weighted) with exact money, personal expenses stay private (even from the admin), and payments are confirmed by people, never assumed.
+>>>>>>> 9bd90598f13ea5938797a2a8855695035c634d8d
