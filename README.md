@@ -3,7 +3,11 @@
 **Plan a trip together. Keep shared expenses clear and split them fairly.**
 
 TripSplit helps a group organize trip expenses, see who owes whom, and record payments. Shared expenses can be split in different ways, while private expenses are visible only to the person who added them.
+## 🚀 Live Demo
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&logo=vercel)](https://tripsplit-pi-lake.vercel.app/)
+
+🔗 **Live Application:** https://tripsplit-pi-lake.vercel.app/
 ## What you can do
 
 - Create trips and invite friends to join.
