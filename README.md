@@ -1,28 +1,81 @@
-<<<<<<< HEAD
 # TripSplit
-Plan the trip together. Split the expenses fairly. Friends join by invitation, the admin approves them, shared expenses are split (equal, exact, percentage or weighted) with exact money, personal expenses stay private (even from the admin), and payments are confirmed by people, never assumed.
 
-**Start here:** `SETUP-WINDOWS.md` (plain-language setup) - `MIGRATIONS.md` (database, with `supabase/verify.sql`) - `DEPLOYMENT.md` - `HOSTED_TEST_CHECKLIST.md` - `SECURITY.md`.
+**Plan a trip together. Keep shared expenses clear and split them fairly.**
 
-## Features
-Sign up, sign in, email confirmation and password reset - trips with dates and description - invitation link/code with copy and native share, regenerate, revoke, expiry - join requests, approve/decline/remove/leave - shared expenses (4 split methods, live preview, duplicate warning, receipts, edit/delete with a lock after payments) - private expenses (owner only, receipts, CSV) - balances, suggested transfers, payments (pending/confirmed/rejected/cancelled), UPI link with copy fallback - expense inbox, optional receipt reading, end-of-day review, in-app reminders - trip overview, CSV exports - Privacy, Terms, Contact, custom 404, SEO files and app icons.
-Accounting: net = paid - assigned shares + confirmed payments sent - received (shared only). Integer minor units; largest-remainder rounding. One currency per trip.
+TripSplit helps a group organize trip expenses, see who owes whom, and record payments. Shared expenses can be split in different ways, while private expenses are visible only to the person who added them.
 
-## Commands
-`npm install` | `npm run dev` | `npm run build && npm start` | `npm run typecheck` | `npm run lint` | `npm test` | `npm run test:db` | `npm run test:migrations` | `npm run test:e2e` | `npm run test:browser` | `npm run seed:demo`
+## What you can do
 
-## How it was tested, and what that does NOT prove
-| Suite | What it covers | Needs |
-|---|---|---|
-| `npm test` (93 tests, 73 run without a database) | splits, balances, transfers, UPI, CSV, OCR parsing, forms, live split preview, redirects, HTTPS rule, colour contrast of the design tokens, static guards | nothing |
-| `npm run test:db` (83) | the SQL migrations, row level security, functions, race conditions, and every PostgREST call the app makes | PostgreSQL 16 (+PostgREST auto-downloaded) |
-| `npm run test:migrations` | fresh install, repeat runs, single-file re-runs, wrong order, empty-database report, and **upgrading a database created by the original migrations** on a Supabase-like setup | PostgreSQL 16 |
-| `npm run test:e2e` (18 + 2 seed) | the REAL Next.js server and server actions driven form by form by many users: sign-up, confirmation and reset, invitations, approval, shared/private expenses, balances, payments, receipts, inbox, reminders; security checks; public pages; an automated accessibility scan (axe-core) of every page type; link crawls | PostgreSQL 16 + a local stand-in for Supabase |
-| `npm run test:browser` | Playwright, desktop and phone layouts | a real Supabase project and a browser. **Never run by the author** |
-**Not verified:** anything on a real hosted Supabase project; any real browser (layout, looks, mobile behaviour, copy/share buttons, native share); real email delivery; Windows; OCR with the real provider; page-load speed; the visual design has not been seen by the author, only its HTML structure, contrast numbers and accessibility rules were checked.
+- Create trips and invite friends to join.
+- Ask an admin to approve new members.
+- Add shared expenses and split them equally, by exact amount, by percentage, or by weight.
+- Add private expenses that other trip members cannot see.
+- View balances and suggested payments between trip members.
+- Record payments and let the other person confirm them.
+- Save receipts and export expense information as CSV.
 
-## Limits
-No email/push notifications (reminders are in-app). No currency conversion. No negative/refund expenses (add a correcting expense). Rejecting a payment has no reason field. Money assumes 2 decimal places. Account deletion is by request to the site operator. No CAPTCHA and no full Content-Security-Policy. Design uses original SVG line art; no photographs are included (no licensed images were available), add your own under `public/` if you want destination photos.
-=======
-Plan the trip together. Split the expenses fairly. Friends join by invitation, the admin approves them, shared expenses are split (equal, exact, percentage or weighted) with exact money, personal expenses stay private (even from the admin), and payments are confirmed by people, never assumed.
->>>>>>> 9bd90598f13ea5938797a2a8855695035c634d8d
+Payments are recorded by people in the app; TripSplit does not verify bank transfers.
+
+## What you need
+
+- [Node.js](https://nodejs.org/) 20 or later
+- A [Supabase](https://supabase.com/) account and project
+- A [Vercel](https://vercel.com/) account to deploy the app
+
+## Run TripSplit on your computer
+
+### 1. Set up the database
+
+In your Supabase project, open **SQL Editor** and run the seven migration files from `supabase/migrations/`, in order:
+
+1. `0001_init.sql`
+2. `0002_hardening.sql`
+3. `0003_shared_expenses.sql`
+4. `0004_private_expenses.sql`
+5. `0005_payments_balances.sql`
+6. `0006_inbox_reminders_receipts.sql`
+7. `0007_trip_flow_and_permissions.sql`
+
+Then run `supabase/verify.sql`. Continue only when the result says **ALL CHECKS PASSED**.
+
+See [MIGRATIONS.md](./MIGRATIONS.md) for detailed instructions.
+
+### 2. Add your local settings
+
+From the project folder, open PowerShell and run:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Open `.env.local` and fill in these values from your Supabase project:
+
+- `NEXT_PUBLIC_SUPABASE_URL` — your Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — your anon/publishable key
+- `NEXT_PUBLIC_APP_URL` — use `http://localhost:3000` for local development
+
+**Never put a Supabase `service_role` or secret key in `.env.local` or in GitHub.** Do not share `.env.local`.
+
+### 3. Install and start the app
+
+Run these commands from the project folder:
+
+```powershell
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+
+## Useful commands
+
+```powershell
+npm run dev        # Start the local development server
+npm run build      # Build the app for production
+npm start          # Run the production build locally
+npm run typecheck  # Check TypeScript types
+npm run lint       # Check code style
+npm test           # Run the unit tests
+```
+
