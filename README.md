@@ -1,24 +1,152 @@
-# TripSplit
-Plan the trip together. Split the expenses fairly. Friends join by invitation, the admin approves them, shared expenses are split (equal, exact, percentage or weighted) with exact money, personal expenses stay private (even from the admin), and payments are confirmed by people, never assumed.
+<div align="center">
 
-**Start here:** `SETUP-WINDOWS.md` (plain-language setup) - `MIGRATIONS.md` (database, with `supabase/verify.sql`) - `DEPLOYMENT.md` - `HOSTED_TEST_CHECKLIST.md` - `SECURITY.md`.
+# 🧳 TripSplit
 
-## Features
-Sign up, sign in, email confirmation and password reset - trips with dates and description - invitation link/code with copy and native share, regenerate, revoke, expiry - join requests, approve/decline/remove/leave - shared expenses (4 split methods, live preview, duplicate warning, receipts, edit/delete with a lock after payments) - private expenses (owner only, receipts, CSV) - balances, suggested transfers, payments (pending/confirmed/rejected/cancelled), UPI link with copy fallback - expense inbox, optional receipt reading, end-of-day review, in-app reminders - trip overview, CSV exports - Privacy, Terms, Contact, custom 404, SEO files and app icons.
-Accounting: net = paid - assigned shares + confirmed payments sent - received (shared only). Integer minor units; largest-remainder rounding. One currency per trip.
+### Plan the trip together. Split the expenses fairly.
 
-## Commands
-`npm install` | `npm run dev` | `npm run build && npm start` | `npm run typecheck` | `npm run lint` | `npm test` | `npm run test:db` | `npm run test:migrations` | `npm run test:e2e` | `npm run test:browser` | `npm run seed:demo`
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white)
 
-## How it was tested, and what that does NOT prove
-| Suite | What it covers | Needs |
-|---|---|---|
-| `npm test` (93 tests, 73 run without a database) | splits, balances, transfers, UPI, CSV, OCR parsing, forms, live split preview, redirects, HTTPS rule, colour contrast of the design tokens, static guards | nothing |
-| `npm run test:db` (83) | the SQL migrations, row level security, functions, race conditions, and every PostgREST call the app makes | PostgreSQL 16 (+PostgREST auto-downloaded) |
-| `npm run test:migrations` | fresh install, repeat runs, single-file re-runs, wrong order, empty-database report, and **upgrading a database created by the original migrations** on a Supabase-like setup | PostgreSQL 16 |
-| `npm run test:e2e` (18 + 2 seed) | the REAL Next.js server and server actions driven form by form by many users: sign-up, confirmation and reset, invitations, approval, shared/private expenses, balances, payments, receipts, inbox, reminders; security checks; public pages; an automated accessibility scan (axe-core) of every page type; link crawls | PostgreSQL 16 + a local stand-in for Supabase |
-| `npm run test:browser` | Playwright, desktop and phone layouts | a real Supabase project and a browser. **Never run by the author** |
-**Not verified:** anything on a real hosted Supabase project; any real browser (layout, looks, mobile behaviour, copy/share buttons, native share); real email delivery; Windows; OCR with the real provider; page-load speed; the visual design has not been seen by the author, only its HTML structure, contrast numbers and accessibility rules were checked.
+</div>
 
-## Limits
-No email/push notifications (reminders are in-app). No currency conversion. No negative/refund expenses (add a correcting expense). Rejecting a payment has no reason field. Money assumes 2 decimal places. Account deletion is by request to the site operator. No CAPTCHA and no full Content-Security-Policy. Design uses original SVG line art; no photographs are included (no licensed images were available), add your own under `public/` if you want destination photos.
+---
+
+## 📌 What is this?
+
+On a group trip, one friend pays for the hotel, another for dinner, a third for the cab. At the end nobody remembers who owes what.
+
+**TripSplit solves that.** It is a web app where friends add their expenses to a shared trip, the app calculates each person's balance, and it suggests who should pay whom.
+
+## 🔄 How it works
+
+```mermaid
+flowchart LR
+    A[Create a trip] --> B[Invite friends]
+    B --> C[Admin approves]
+    C --> D[Add expenses]
+    D --> E[See balances]
+    E --> F[Pay back]
+    F --> G[Receiver confirms ✅]
+```
+
+### Example
+
+| Friend | Paid | Share | Result |
+|---|---:|---:|---|
+| Asha | ₹4,000 | ₹1,450 | 🟢 gets ₹2,550 |
+| Ravi | ₹1,200 | ₹1,450 | 🔴 owes ₹250 |
+| Meera | ₹600 | ₹1,450 | 🔴 owes ₹850 |
+| Zed | ₹0 | ₹1,450 | 🔴 owes ₹1,450 |
+
+## ✨ Features
+
+### 👥 Trips and friends
+- Create a trip with a destination and dates
+- Invite friends with a link or code
+- Admin approves, declines or removes members
+
+### 💸 Expenses
+- Split **equally**, by **exact amount**, **percentage** or **weight**
+- Live preview of each share before saving
+- Warning for possible duplicates
+- Private expenses that only you can see
+
+### 🤝 Settling up
+- Balances and suggested transfers
+- "Pay with UPI" link
+- A payment counts only after the receiver confirms it
+
+### 🧾 Receipts and extras
+- Upload receipt photos, with optional automatic reading
+- Expense inbox to note things down for later
+- End-of-day review and in-app reminders
+- CSV export
+
+### 🔐 Security
+- Database Row Level Security
+- Optional two-step sign-in (authenticator app)
+- Rate limiting and Content-Security-Policy
+- Upload checks, with location data removed from JPEG photos
+
+## 🛠️ Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript, CSS |
+| Backend | Next.js Server Actions |
+| Database, auth, storage | Supabase (PostgreSQL) |
+| Testing | Vitest, Playwright |
+
+## 📁 Project structure
+
+```text
+tripsplit/
+├── app/                      # Pages and server actions
+│   ├── dashboard/            # Home after sign-in
+│   ├── login/  signup/       # Authentication (login/mfa = second step)
+│   ├── join/                 # Join a trip from an invite
+│   ├── trips/[id]/           # One trip
+│   │   ├── expenses/         # Shared expenses
+│   │   ├── private/          # Your private expenses
+│   │   ├── balances/         # Who owes whom
+│   │   ├── pay/              # Make a payment
+│   │   ├── settlements/      # Payment history and confirmation
+│   │   ├── members/          # Approve and manage friends
+│   │   ├── inbox/            # Notes and receipts for later
+│   │   └── review/           # End-of-day review
+│   └── *-actions.ts          # Server-side logic
+├── components/               # Reusable UI pieces
+├── lib/                      # Auth, validation, security helpers
+├── src/lib/                  # Money maths: splits, balances, UPI, CSV
+├── supabase/
+│   ├── migrations/           # Database setup, 0001 to 0009
+│   └── verify.sql            # Checks the database is set up
+├── tests/                    # Unit, database and browser tests
+├── scripts/                  # Demo data
+└── proxy.ts                  # Route protection and security headers
+```
+
+## 🚀 Getting started
+
+**You need:** Node.js (LTS) and a free [Supabase](https://supabase.com) project.
+
+```bash
+git clone https://github.com/YOUR-USERNAME/tripsplit.git
+cd tripsplit
+npm install
+cp .env.example .env.local
+```
+
+1. In the Supabase SQL Editor, run the files in `supabase/migrations/` in order, then `supabase/verify.sql`.
+2. Add your values to `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+3. Run `npm run dev` and open http://localhost:3000
+
+📚 More help: [Windows setup](SETUP-WINDOWS.md) · [Database](MIGRATIONS.md) · [Deployment](DEPLOYMENT.md) · [Security](SECURITY.md)
+
+## 🧪 Testing
+
+```bash
+npm test               # unit tests
+npm run test:db        # database rules (needs PostgreSQL 16)
+npm run test:e2e       # full user journeys (needs PostgreSQL 16)
+npm run test:browser   # desktop and mobile
+```
+
+## ⚠️ Good to know
+
+- The app records payments; it does not move or verify money.
+- One currency per trip.
+- Reminders appear inside the app only.
+
+## 👩‍💻 Author
+
+**Rakshita Rajeshkumar Talegaon**
