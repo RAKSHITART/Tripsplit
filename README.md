@@ -3,7 +3,9 @@
 # 🧳 TripSplit
 
 ### Plan the trip together. Split the expenses fairly.
-**🔗 [Try the live app](https://tripsplit-zeta-five.vercel.app)**
+<a href="https://tripsplit-zeta-five.vercel.app">
+  <img src="https://img.shields.io/badge/🚀_Live_Demo-Open_TripSplit-2ea44f?style=for-the-badge" alt="Open the TripSplit live demo" />
+</a>
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
@@ -120,6 +122,23 @@ tripsplit/
 ├── scripts/                  # Demo data
 └── proxy.ts                  # Route protection and security headers
 ```
+
+## 🌐 Deployment
+
+TripSplit is live at **[tripsplit-zeta-five.vercel.app](https://tripsplit-zeta-five.vercel.app)**
+
+| Part | Service |
+|---|---|
+| Hosting | Vercel |
+| Database, sign-in and file storage | Supabase |
+
+**How I deployed it**
+1. Pushed the code to GitHub.
+2. Created a Supabase project and ran the database migrations.
+3. Imported the repository into Vercel.
+4. Added the environment variables in Vercel.
+5. Set the live address in Supabase's authentication settings.
+6. Redeployed. Each push to `main` now deploys automatically.
 
 ## 🚀 Getting started
 
