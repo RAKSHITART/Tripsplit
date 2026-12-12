@@ -12,7 +12,19 @@
 </div>
 
 ---
+## 📸 Screenshots
 
+| Home | Trip overview |
+|---|---|
+| ![Home](docs/home.png) | ![Trip overview](docs/overview.png) |
+
+| Expenses | Add an expense |
+|---|---|
+| ![Expenses](docs/expenses.png) | ![Add an expense](docs/add-expense.png) |
+
+| Balances | Pay back |
+|---|---|
+| ![Balances](docs/balances.png) | ![Pay back](docs/pay.png) |
 ## 📌 What is this?
 
 On a group trip, one friend pays for the hotel, another for dinner, a third for the cab. At the end nobody remembers who owes what.
