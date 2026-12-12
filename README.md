@@ -182,3 +182,7 @@ npm run test:browser   # desktop and mobile
 ## 👩‍💻 Author
 
 **Rakshita Rajeshkumar Talegaon**
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).
